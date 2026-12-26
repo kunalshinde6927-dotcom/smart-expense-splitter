@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitSmart - Smart Expense Splitter & Debt Optimizer</title>
+  <meta name="description" content="Intelligent group expense splitter featuring algorithmic debt simplification, itemized receipt breakdown, multi-currency support, and real-time financial analytics.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+  <!-- =========================================================================
+       Authentication Gateway (Login / Sign Up)
+       ========================================================================= -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-ambient-orb auth-ambient-orb-1"></div>
+    <div class="auth-ambient-orb auth-ambient-orb-2"></div>
+
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo-badge">⚡</div>
+        <h1 class="auth-title">
+          SplitSmart
+          <span class="brand-tag">PRO</span>
+        </h1>
+        <p class="auth-subtitle">
+          Intelligent group expense splitter & debt optimization engine
+        </p>
+      </div>
+
+      <!-- Auth Alert Box for error/success messages -->
+      <div id="authAlert" class="auth-alert auth-alert-error" style="display: none;">
+        <span id="authAlertIcon">⚠️</span>
+        <span id="authAlertMsg">Invalid credentials</span>
+      </div>
+
+      <!-- Switcher Tabs: Sign In / Create Account -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="tabBtnSignIn" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button type="button" class="auth-tab-btn" id="tabBtnSignUp" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
+
+      <!-- 1. SIGN IN FORM -->
+      <form id="signInForm" novalidate>
+        <div class="auth-form-group">
+          <label for="loginEmail">Email Address</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">✉️</span>
+            <input 
+              type="email" 
+              id="loginEmail" 
+              class="auth-input" 
+              placeholder="kunal@splitsmart.app" 
+              value="kunal@splitsmart.app"
+              required 
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <div class="auth-form-group">
+          <label for="loginPassword">Password</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">🔒</span>
+            <input 
+              type="password" 
+              id="loginPassword" 
+              class="auth-input" 
+              placeholder="••••••••" 
+              value="password123"
+              required 
+              autocomplete="current-password"
+            >
+            <button type="button" class="btn-toggle-password" id="btnToggleLoginPass" title="Show/Hide Password">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-options-row">
+          <label class="auth-remember-label">
+            <input type="checkbox" id="loginRememberMe" checked>
+            <span>Remember me</span>
+          </label>
+          <span style="color: var(--text-muted); font-size: 0.78rem;">Demo: password123</span>
+        </div>
+
+        <button type="submit" class="btn-auth-primary" id="btnSubmitLogin">
+          <span>Sign In to SplitSmart</span>
+          <span>→</span>
+        </button>
+
+        <div class="auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        <div class="auth-demo-box">
+          <div class="auth-demo-label">
+            <span>⚡ Test Without Typing</span>
+          </div>
+          <button type="button" class="btn-demo-quick" id="btnQuickDemoLogin">
+            <span>🚀 1-Click Demo Login (Kunal Shinde)</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- 2. SIGN UP FORM -->
+      <form id="signUpForm" style="display: none;" novalidate>
+        <div class="auth-form-group">
+          <label for="registerName">Full Name</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">👤</span>
+            <input 
+              type="text" 
+              id="registerName" 
+              class="auth-input" 
+              placeholder="e.g. Kunal Shinde" 
+              required
+            >
+          </div>
+        </div>
+
+        <div class="auth-form-group">
+          <label for="registerEmail">Email Address</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">✉️</span>
+            <input 
+              type="email" 
+              id="registerEmail" 
+              class="auth-input" 
+              placeholder="name@example.com" 
+              required
+            >
+          </div>
+        </div>
+
+        <div class="auth-form-group">
+          <label for="registerPassword">Password</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">🔒</span>
+            <input 
+              type="password" 
+              id="registerPassword" 
+              class="auth-input" 
+              placeholder="At least 4 characters" 
+              required
+            >
+            <button type="button" class="btn-toggle-password" id="btnToggleRegisterPass" title="Show/Hide Password">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-form-group">
+          <label>Pick Your Avatar</label>
+          <div class="auth-avatar-grid" id="registerAvatarList">
+            <button type="button" class="auth-avatar-option selected" data-avatar="😎">😎</button>
+            <button type="button" class="auth-avatar-option" data-avatar="👩‍💻">👩‍💻</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🏄‍♂️">🏄‍♂️</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🧘‍♀️">🧘‍♀️</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🤠">🤠</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🚀">🚀</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🦊">🦊</button>
+            <button type="button" class="auth-avatar-option" data-avatar="🌟">🌟</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth-primary" id="btnSubmitRegister">
+          <span>Create Account & Enter</span>
+          <span>✓</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container hidden-app" id="appContainer">
+    <!-- Sidebar Navigation -->
+
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">⚡</div>
+        <div class="brand-title">
+          SplitSmart
+          <span class="brand-tag">PRO</span>
+        </div>
+      </div>
+
+      <!-- Active Group Selector -->
+      <div class="group-switcher-widget">
+        <div class="group-switcher-label">
+          <span>Active Group</span>
+          <button type="button" class="btn-new-group-icon" id="btnOpenNewGroupModal" title="Create New Group">
+            + New
+          </button>
+        </div>
+        <select id="groupSelect" class="group-select-custom" aria-label="Select Group">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <ul class="nav-menu">
+        <li>
+          <button type="button" class="nav-item-btn active" data-tab="dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-tab="expenses">
+            <span class="nav-icon">💸</span>
+            <span>Expenses</span>
+            <span class="nav-badge" id="navExpenseCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-tab="settlements">
+            <span class="nav-icon">🤝</span>
+            <span>Settle Up</span>
+            <span class="nav-badge" id="navSettleCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-tab="analytics">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-tab="members">
+            <span class="nav-icon">👥</span>
+            <span>Members</span>
+            <span class="nav-badge" id="navMemberCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" id="btnSidebarTechStack" style="color: var(--primary); font-weight: 600;">
+            <span class="nav-icon">🎓</span>
+            <span>Tech Stack</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Current User Profile & Sign Out Widget -->
+      <div class="sidebar-user-widget" id="sidebarUserWidget">
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-avatar" id="sidebarUserAvatar">🚀</div>
+          <div class="sidebar-user-text">
+            <div class="sidebar-user-name" id="sidebarUserName">Kunal Shinde</div>
+            <div class="sidebar-user-email" id="sidebarUserEmail">kunal@splitsmart.app</div>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-sidebar" id="btnLogoutSidebar" title="Sign Out">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+
+      <!-- Sidebar Footer Controls -->
+      <div class="sidebar-footer">
+        <div class="footer-action-row">
+          <button type="button" class="currency-select-btn" id="btnCurrencyPicker" title="Change Base Currency">
+            <span id="currentCurrencyLabel">₹ INR (₹)</span>
+          </button>
+          <button type="button" class="theme-toggle-btn" id="btnThemeToggle" title="Toggle Light / Dark Mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+
+        <div class="footer-action-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExportCSV" style="width: 48%; font-size: 0.78rem;">
+            📥 Export CSV
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnResetDemo" style="width: 48%; font-size: 0.78rem;">
+            🔄 Demo Data
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button type="button" class="mobile-menu-toggle" id="btnMobileMenuToggle" aria-label="Toggle Navigation">
+            ☰
+          </button>
+          <div class="page-title-area">
+            <h1 id="pageHeading">Dashboard</h1>
+            <p id="pageSubHeading">Real-time balances and smart debt simplification</p>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <button type="button" class="btn btn-secondary" id="btnOpenTechStackModal" title="College Presentation Architecture & Tech Stack" style="border: 1px solid var(--primary); color: var(--primary); font-weight: 700;">
+            🎓 Tech Stack
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnQuickReceiptParser" title="Auto-parse receipt text">
+            🧾 Quick Receipt
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnQuickSettleUp">
+            🤝 Settle Up
+          </button>
+          <button type="button" class="btn btn-primary" id="btnOpenAddExpenseModal">
+            <span>+</span> Add Expense
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: DASHBOARD VIEW                                             -->
+      <!-- ================================================================= -->
+      <section id="view-dashboard" class="tab-view active">
+        <!-- Metrics Row -->
+        <div class="metrics-grid">
+          <div class="metric-card primary">
+            <div class="metric-card-inner">
+              <div>
+                <div class="metric-header-title">Total Group Spend</div>
+                <div class="metric-value" id="metricTotalSpend">₹0.00</div>
+              </div>
+              <div class="metric-icon-box">💰</div>
+            </div>
+            <div class="metric-subtext" id="metricAvgSpend">Avg ₹0.00 / person</div>
+          </div>
+
+          <div class="metric-card success">
+            <div class="metric-card-inner">
+              <div>
+                <div class="metric-header-title">Optimal Payments</div>
+                <div class="metric-value" id="metricOptimalCount">0</div>
+              </div>
+              <div class="metric-icon-box">⚡</div>
+            </div>
+            <div class="metric-subtext" id="metricDebtSavedText">Saved 0 transactions</div>
+          </div>
+
+          <div class="metric-card warning">
+            <div class="metric-card-inner">
+              <div>
+                <div class="metric-header-title">Top Spender</div>
+                <div class="metric-value" id="metricTopSpender" style="font-size: 1.4rem;">-</div>
+              </div>
+              <div class="metric-icon-box">👑</div>
+            </div>
+            <div class="metric-subtext" id="metricTopSpenderAmt">₹0.00 paid</div>
+          </div>
+
+          <div class="metric-card info">
+            <div class="metric-card-inner">
+              <div>
+                <div class="metric-header-title">Active Members</div>
+                <div class="metric-value" id="metricMembersCount">0</div>
+              </div>
+              <div class="metric-icon-box">👥</div>
+            </div>
+            <div class="metric-subtext" id="metricGroupDate">Created recently</div>
+          </div>
+        </div>
+
+        <!-- Smart Debt Simplification Hero Banner -->
+        <div class="simplification-hero-banner">
+          <div class="banner-content">
+            <div class="banner-pill">
+              <span>⚡</span> Algorithmic Optimization
+            </div>
+            <div class="banner-title">Smart Debt Simplification</div>
+            <div class="banner-desc">
+              Instead of chaotic circular payments, our Greedy Min-Cash Flow algorithm reduces group debts to the mathematically minimum possible transactions.
+            </div>
+          </div>
+
+          <div class="banner-stats">
+            <div class="saved-pill-badge">
+              <span class="saved-num" id="heroSavedCount">0</span>
+              <span class="saved-label">Transfers Saved</span>
+            </div>
+
+            <div class="switch-toggle-wrapper">
+              <label class="switch-toggle" title="Toggle Debt Simplification">
+                <input type="checkbox" id="toggleSimplifiedDebts" checked>
+                <span class="slider"></span>
+              </label>
+              <span id="simplifiedToggleLabel">Simplified (ON)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid (Left: Optimal Payments & Recent, Right: Donut & Balances) -->
+        <div class="dashboard-grid">
+          <!-- Left Column -->
+          <div class="col-left">
+            <!-- Optimal Settlement Payments -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>⚡</span>
+                  <span id="settlementSectionTitle">Optimal Settlement Payments</span>
+                </div>
+                <div class="card-actions">
+                  <span class="nav-badge" id="settlementBadgeCount">0 pending</span>
+                </div>
+              </div>
+              <div id="dashboardSettlementList" class="settlement-flow-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Recent Expenses -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>💸</span>
+                  <span>Recent Expenses</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnViewAllExpenses">
+                  View All &rarr;
+                </button>
+              </div>
+              <div id="dashboardExpenseList" class="expense-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-right">
+            <!-- Category Spending Donut Chart -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>📊</span>
+                  <span>Spending by Category</span>
+                </div>
+              </div>
+              <div id="dashboardCategoryChart">
+                <!-- Populated by JS Chart -->
+              </div>
+            </div>
+
+            <!-- Member Net Balances -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>⚖️</span>
+                  <span>Member Net Balances</span>
+                </div>
+              </div>
+              <div id="dashboardBalanceBars">
+                <!-- Populated by JS Chart -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: EXPENSES VIEW                                              -->
+      <!-- ================================================================= -->
+      <section id="view-expenses" class="tab-view" style="display: none;">
+        <div class="card">
+          <!-- Filter Controls -->
+          <div class="expense-filter-bar">
+            <div class="search-input-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="expenseSearchInput" placeholder="Search expense description, notes...">
+            </div>
+
+            <select id="expenseCategoryFilter" class="filter-select" aria-label="Filter by Category">
+              <option value="all">All Categories</option>
+              <!-- Populated by JS -->
+            </select>
+
+            <select id="expensePayerFilter" class="filter-select" aria-label="Filter by Payer">
+              <option value="all">All Payers</option>
+              <!-- Populated by JS -->
+            </select>
+
+            <select id="expenseSortFilter" class="filter-select" aria-label="Sort Order">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="amount-desc">Highest Amount</option>
+              <option value="amount-asc">Lowest Amount</option>
+            </select>
+          </div>
+
+          <div id="allExpensesList" class="expense-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: SETTLEMENTS VIEW                                           -->
+      <!-- ================================================================= -->
+      <section id="view-settlements" class="tab-view" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🤝</span>
+              <span>Pending Settlements & Debts</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnDirectSettle">
+              + Record Payment
+            </button>
+          </div>
+
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Click <strong>"Settle Up"</strong> on any transaction below to record when someone pays their balance via Cash, UPI, Venmo, or Bank Transfer.
+          </p>
+
+          <div id="fullSettlementList" class="settlement-flow-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Settlement History / Paid Ledger -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📜</span>
+              <span>Settlement History & Payments Made</span>
+            </div>
+          </div>
+          <div id="settlementHistoryList" class="expense-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: ANALYTICS VIEW                                             -->
+      <!-- ================================================================= -->
+      <section id="view-analytics" class="tab-view" style="display: none;">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>🥧</span>
+                <span>Category Distribution</span>
+              </div>
+            </div>
+            <div id="analyticsDonutChart">
+              <!-- Rendered by SVG charts -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>📊</span>
+                <span>Member Spend vs Share</span>
+              </div>
+            </div>
+            <div id="analyticsBalanceBars">
+              <!-- Rendered by balance bars -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: MEMBERS VIEW                                               -->
+      <!-- ================================================================= -->
+      <section id="view-members" class="tab-view" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>👥</span>
+              <span>Group Members</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddMemberModal">
+              + Add Member
+            </button>
+          </div>
+
+          <div id="membersListContainer" class="settlement-flow-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODALS                                                            -->
+  <!-- ================================================================= -->
+
+  <!-- 1. ADD / EDIT EXPENSE MODAL -->
+  <div class="modal-overlay" id="modalAddExpense" role="dialog" aria-modal="true" aria-labelledby="modalAddExpenseTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalAddExpenseTitle">Add New Expense</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseExpenseModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formAddExpense">
+        <div class="form-group">
+          <label class="form-label" for="expenseTitle">Expense Description *</label>
+          <input type="text" id="expenseTitle" class="form-input" placeholder="e.g., Villa Rental, Dinner, Groceries" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="expenseAmount">Total Amount *</label>
+            <input type="number" id="expenseAmount" class="form-input" step="0.01" min="0.01" placeholder="0.00" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expenseDate">Date</label>
+            <input type="date" id="expenseDate" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="expenseCategory">Category</label>
+            <select id="expenseCategory" class="form-select">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expensePayer">Paid By *</label>
+            <select id="expensePayer" class="form-select" required>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Split Type Tabs -->
+        <div class="form-group">
+          <label class="form-label">How to Split?</label>
+          <div class="split-tabs">
+            <button type="button" class="split-tab-btn active" data-split="equal">Equal (=)</button>
+            <button type="button" class="split-tab-btn" data-split="exact">Exact (₹)</button>
+            <button type="button" class="split-tab-btn" data-split="percent">Percent (%)</button>
+            <button type="button" class="split-tab-btn" data-split="shares">Shares (x:y)</button>
+            <button type="button" class="split-tab-btn" data-split="itemized">Itemized 🧾</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Split Rows Container -->
+        <div id="dynamicSplitRowsContainer" class="split-dynamic-container">
+          <!-- Populated dynamically based on split tab -->
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+          <label class="form-label" for="expenseNotes">Optional Notes</label>
+          <textarea id="expenseNotes" class="form-textarea" rows="2" placeholder="Add location, bill notes, or memo..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="btnCancelExpenseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveExpense">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. SETTLE UP MODAL -->
+  <div class="modal-overlay" id="modalSettleUp" role="dialog" aria-modal="true" aria-labelledby="modalSettleUpTitle">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalSettleUpTitle">Record a Settlement</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseSettleModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formSettleUp">
+        <div class="form-group">
+          <label class="form-label" for="settlePayer">Who Paid? (Debtor)</label>
+          <select id="settlePayer" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="settleReceiver">Paid To? (Creditor)</label>
+          <select id="settleReceiver" class="form-select" required></select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="settleAmount">Amount</label>
+            <input type="number" id="settleAmount" class="form-input" step="0.01" min="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="settleMethod">Payment Method</label>
+            <select id="settleMethod" class="form-select">
+              <option value="UPI / GPay" selected>📱 UPI / GPay / Paytm</option>
+              <option value="Cash">💵 Cash</option>
+              <option value="Bank Transfer">🏦 Bank Transfer (IMPS/NEFT)</option>
+              <option value="Card">💳 Card / Net Banking</option>
+              <option value="Other">✨ Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="settleDate">Date</label>
+          <input type="date" id="settleDate" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="settleNotes">Notes</label>
+          <input type="text" id="settleNotes" class="form-input" placeholder="e.g. Cleared villa debt">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="btnCancelSettleModal">Cancel</button>
+          <button type="submit" class="btn btn-success">Record Settlement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. NEW GROUP MODAL -->
+  <div class="modal-overlay" id="modalNewGroup" role="dialog" aria-modal="true" aria-labelledby="modalNewGroupTitle">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalNewGroupTitle">Create New Group</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseNewGroupModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formNewGroup">
+        <div class="form-group">
+          <label class="form-label" for="groupNameInput">Group Name *</label>
+          <input type="text" id="groupNameInput" class="form-input" placeholder="e.g. College Project Group, Campus Flatmates" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="groupDescInput">Description</label>
+          <input type="text" id="groupDescInput" class="form-input" placeholder="Short description or purpose">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="groupCurrencySelect">Currency</label>
+          <select id="groupCurrencySelect" class="form-select">
+            <option value="INR" selected>Indian Rupee (₹)</option>
+            <option value="USD">US Dollar ($)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="GBP">British Pound (£)</option>
+            <option value="JPY">Japanese Yen (¥)</option>
+            <option value="CAD">Canadian Dollar (CA$)</option>
+            <option value="AUD">Australian Dollar (AU$)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="groupInitialMembers">Initial Members (comma separated)</label>
+          <input type="text" id="groupInitialMembers" class="form-input" placeholder="Kunal, Rohit, Sneha, Priya, Aman">
+          <small style="color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 0.3rem;">
+            You can also add or modify members anytime later.
+          </small>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="btnCancelNewGroupModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. ADD MEMBER MODAL -->
+  <div class="modal-overlay" id="modalAddMember" role="dialog" aria-modal="true" aria-labelledby="modalAddMemberTitle">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalAddMemberTitle">Add Group Member</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseAddMemberModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formAddMember">
+        <div class="form-group">
+          <label class="form-label" for="memberNameInput">Member Name *</label>
+          <input type="text" id="memberNameInput" class="form-input" placeholder="e.g. Jessica Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pick Avatar</label>
+          <div id="avatarPickerContainer" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="btnCancelAddMemberModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. QUICK RECEIPT / TEXT PARSER MODAL -->
+  <div class="modal-overlay" id="modalReceiptParser" role="dialog" aria-modal="true" aria-labelledby="modalReceiptParserTitle">
+    <div class="modal-card" style="max-width: 550px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalReceiptParserTitle">🧾 Quick Receipt Parser</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseReceiptModal" aria-label="Close">&times;</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Paste your receipt text or itemized bill below (one item per line, with price). Our smart parser will extract line items automatically!
+      </p>
+
+      <div class="form-group">
+        <textarea id="receiptTextInput" class="form-textarea" rows="8" placeholder="Paneer Tikka 320&#10;Butter Chicken 450&#10;Biryani Handi 550&#10;Mocktails Pitcher 380&#10;GST Tax 95&#10;Tip 100"></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnPasteSampleReceipt">
+          Insert Sample Bill
+        </button>
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" class="btn btn-secondary" id="btnCancelReceiptModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="btnApplyParsedReceipt">Parse & Open Split</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. COLLEGE PRESENTATION & TECH STACK MODAL -->
+  <div class="modal-overlay" id="modalTechStack" role="dialog" aria-modal="true" aria-labelledby="modalTechStackTitle">
+    <div class="modal-card" style="max-width: 680px; width: 92%;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTechStackTitle">🎓 Project Architecture & Presentation Guide</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseTechStackModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="tech-modal-body">
+        <!-- Project & Presenter Info Banner -->
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1.25rem; margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.03em;">Project Title</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">SplitSmart - Expense Splitter & Debt Optimizer</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.03em;">Presented By</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">🚀 Kunal Shinde (Project Lead)</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);">Team: Rohit Patil, Sneha K., Priya S., Aman V.</div>
+          </div>
+        </div>
+
+        <!-- Quick Pitch for Teachers / Examiners -->
+        <div class="viva-script-box">
+          <div class="viva-script-title">
+            <span>🗣️</span>
+            <span>What to Say to Mam / Teacher (Presentation Pitch)</span>
+          </div>
+          <ul class="viva-script-list">
+            <li>
+              <strong>Project Overview:</strong> "Mam, <strong>SplitSmart</strong> is an automated smart expense sharing and debt minimization web application designed for student groups, flatmates, and trips."
+            </li>
+            <li>
+              <strong>Front-End Architecture:</strong> "For the Front-End, I built a pure, lightweight client using <strong>Semantic HTML5</strong>, <strong>Modern CSS3</strong> (Flexbox, CSS Grid, and CSS Variables for dynamic light/dark theming), and modular <strong>Vanilla JavaScript (ES6+)</strong>. Charts are rendered using native <strong>SVG vector graphics</strong> with zero heavy third-party libraries for instant loading."
+            </li>
+            <li>
+              <strong>Back-End & Storage:</strong> "For the Back-End and Data Layer, the app is served via a <strong>Node.js HTTP Server</strong> (`serve.js`) supporting local LAN multi-device access. Persistent data storage is managed via a structured <strong>Browser LocalStorage Database Engine</strong> with JSON serialization, automatic schema migrations, and CSV/JSON export capabilities."
+            </li>
+            <li>
+              <strong>Core Algorithm (DSA):</strong> "The key technical highlight is the <strong>Greedy Min-Cash Flow algorithm</strong> ($O(N \log N)$), which computes net balances and reduces $N$ complex cyclic debts to at most <strong>$N - 1$ optimal settlement transactions</strong>."
+            </li>
+          </ul>
+        </div>
+
+        <!-- Detailed Tech Breakdown Grid -->
+        <div class="tech-stack-grid">
+          <div class="tech-stack-card highlight">
+            <div class="tech-card-header">
+              <span>🎨</span> Front-End Architecture
+            </div>
+            <div class="tech-card-desc">
+              Clean, responsive, frameworkless architecture ensuring sub-50KB bundle weight and instant rendering.
+            </div>
+            <div class="tech-badge-row">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3 Variables</span>
+              <span class="tech-pill">Flexbox & Grid</span>
+              <span class="tech-pill">Vanilla JS (ES6+)</span>
+              <span class="tech-pill">Native SVG Charts</span>
+            </div>
+          </div>
+
+          <div class="tech-stack-card highlight">
+            <div class="tech-card-header">
+              <span>⚙️</span> Back-End & Storage
+            </div>
+            <div class="tech-card-desc">
+              Lightweight Node.js web server with local Wi-Fi sharing and reliable client-side persistent storage.
+            </div>
+            <div class="tech-badge-row">
+              <span class="tech-pill">Node.js HTTP Server</span>
+              <span class="tech-pill">LocalStorage DB Engine</span>
+              <span class="tech-pill">JSON Serialization</span>
+              <span class="tech-pill">CSV Report Generator</span>
+              <span class="tech-pill">Auth Session Manager</span>
+            </div>
+          </div>
+
+          <div class="tech-stack-card highlight">
+            <div class="tech-card-header">
+              <span>⚡</span> Algorithmic Logic (DSA)
+            </div>
+            <div class="tech-card-desc">
+              Mathematical graph optimization eliminating redundant circular payments among group participants.
+            </div>
+            <div class="tech-badge-row">
+              <span class="tech-pill">Greedy Min-Cash Flow</span>
+              <span class="tech-pill">O(N log N) Complexity</span>
+              <span class="tech-pill">Bilateral Debt Graph</span>
+              <span class="tech-pill">Itemized Bill Parser</span>
+              <span class="tech-pill">Penny Remainder Logic</span>
+            </div>
+          </div>
+
+          <div class="tech-stack-card highlight">
+            <div class="tech-card-header">
+              <span>🇮🇳</span> Localized Features
+            </div>
+            <div class="tech-card-desc">
+              Full Indian Rupee (₹) currency support and native settlement options for Indian payment ecosystems.
+            </div>
+            <div class="tech-badge-row">
+              <span class="tech-pill">INR (₹) Default</span>
+              <span class="tech-pill">UPI / GPay / Paytm</span>
+              <span class="tech-pill">IMPS / NEFT Transfer</span>
+              <span class="tech-pill">Multi-Group Support</span>
+              <span class="tech-pill">Quick Bill Parser</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+          <button type="button" class="btn btn-primary" id="btnCancelTechStackModal">Got It!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Core Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

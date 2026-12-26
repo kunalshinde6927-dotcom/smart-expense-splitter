@@ -1,0 +1,26 @@
+{
+  "name": "smart-expense-splitter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SplitSmart - High-Efficiency Group Expense Splitter & Debt Optimizer",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node test/test_algorithms.js"
+  },
+  "keywords": [
+    "expense-splitter",
+    "debt-simplification",
+    "min-cash-flow",
+    "splitwise-alternative"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.5"
+  }
+}
